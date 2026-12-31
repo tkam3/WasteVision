@@ -1,0 +1,21 @@
+{
+  "active": "waste-v5-blend-medium.pt",
+  "models": [
+    {
+      "name": "waste-v5-blend-medium.pt",
+      "architecture": "YOLO11m",
+      "classes": [
+        "Plastic bottle",
+        "Metal can",
+        "Paper and cardboard"
+      ],
+      "sha256": "3bd2589bd414defb4ab62fd0fe085a4e46687faca2cc7bb44b339027bf551bbb",
+      "kind": "linear_state_dict_interpolation",
+      "gradient_epochs": 0,
+      "alpha": 0.25,
+      "deployment_image_size": 960,
+      "image_size": 960,
+      "display_name": "WasteVision v5 · Medium derived blend (recommended)"
+    }
+  ]
+}
