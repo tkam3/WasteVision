@@ -1,0 +1,62 @@
+{
+  "image_count": 139,
+  "image_size": 960,
+  "model": "waste-v5-blend-medium.pt",
+  "cohort_id": "main_full_three_class_pooled",
+  "precision": 0.5374630311019656,
+  "recall": 0.3889089517042599,
+  "map50": 0.3975948824073406,
+  "map50_95": 0.3063334600523072,
+  "per_class": [
+    {
+      "class_name": "Plastic bottle",
+      "precision": 0.5558106374356466,
+      "recall": 0.4583333333333333,
+      "map50": 0.4267115150305153,
+      "map50_95": 0.3320634322981432
+    },
+    {
+      "class_name": "Metal can",
+      "precision": 0.8013320436175388,
+      "recall": 0.4731182795698925,
+      "map50": 0.5760504406341388,
+      "map50_95": 0.43303194195875366
+    },
+    {
+      "class_name": "Paper and cardboard",
+      "precision": 0.2552464122527112,
+      "recall": 0.23527524220955393,
+      "map50": 0.19002269155736776,
+      "map50_95": 0.15390500590002484
+    }
+  ],
+  "confidence_floor": 0.001,
+  "nms_iou": 0.7,
+  "max_detections": 300,
+  "device": "cpu",
+  "scope": "V5 on the 139-image regression set, not the entire test split.",
+  "baseline_v4": {
+    "map50": 0.3922635109687784,
+    "map50_95": 0.3025144004515695,
+    "protocol": {
+      "device": "cpu",
+      "imgsz": 960,
+      "batch": 4,
+      "workers": 0,
+      "half": false,
+      "conf": 0.001,
+      "iou": 0.7,
+      "max_det": 300
+    }
+  },
+  "latency_benchmark": {
+    "sample_size": 10,
+    "warm_up_runs_per_device": 1,
+    "cpu_median_ms": 639.6,
+    "gpu_median_ms": 75.2,
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "matched_detections": 24,
+    "minimum_matched_iou": 1.0,
+    "maximum_confidence_difference": 1e-05
+  }
+}
