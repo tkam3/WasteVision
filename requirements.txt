@@ -1,0 +1,10 @@
+# Direct dependencies for the source distribution, Python 3.12
+pillow==11.3.0
+numpy==2.2.6
+PyYAML>=6.0,<7
+torch==2.7.1
+torchvision==0.22.1
+ultralytics==8.3.221
+opencv-python==4.12.0.88
+matplotlib==3.10.7
+scipy>=1.14,<2
