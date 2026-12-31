@@ -1,0 +1,48 @@
+{
+  "schema": "wastevision-v6-inference-method-plan-v1",
+  "status": "prospective_design_not_executed",
+  "actual_model_calls": 0,
+  "validation_only": true,
+  "test_used_for_method_selection": false,
+  "native_training_sources_unchanged": true,
+  "endpoint_ids": ["v6-medium-retention", "v6-medium-scope-context"],
+  "endpoint_choice": "Each genuine completed18-epoch run's native whole-image best validation checkpoint, even if whole-image deployment eligibility is false.",
+  "methods": [
+    {"id": "whole960", "whole_imgsz": 960, "preserve_native_whole_pass": true},
+    {
+      "id": "whole_plus_tiles960_overlap020",
+      "whole_imgsz": 960,
+      "tile_imgsz": 960,
+      "tile_size": 960,
+      "tile_overlap": 0.2,
+      "tile_max_long_side": 2400,
+      "tile_trigger_long_side_gt": 1440,
+      "max_tiles": 9,
+      "include_full_frame": true,
+      "internal_cut_border_discard_margin_px": 2,
+      "class_aware_global_native_nms": true,
+      "global_nms_iou": 0.7,
+      "confidence_floor": 0.001,
+      "max_detections": 300,
+      "working_resize": "cv2.INTER_AREA only when original long side exceeds2400; explicit rounded dimensions; never upscale",
+      "axis_grid": "stride=floor(960*(1-.2))=768; start0; advance768; append final L-960 start if needed; clamp to image; actual terminal overlap may exceed.2",
+      "tile_letterbox": "Pinned native LetterBox square960,autoFalse,scale_fillFalse,scaleupTrue,centerTrue,pad114,INTER_LINEAR",
+      "local_nms": "Pinned native non_max_suppression multi_labelTrue,conf.001,iou.7,maxdet300,nc3,agnosticFalse",
+      "global_nms": "Pinned native TorchNMS.batched_nms(use_fast_nmsFalse),class-aware,iou.7,then top300",
+      "cut_edge_units": "Working-image pixels after tile letterbox inversion and before original-image rescale",
+      "whole_fallback": "If original long side<=1440, return the original native whole predictions exactly; no tile or extra global NMS"
+    }
+  ],
+  "selection": {
+    "grid_size": 4,
+    "cohorts": ["official_val", "fresh_val", "pack_val", "warp_val", "click_val"],
+    "all_original_validation_guards_unchanged": true,
+    "baseline": "Published V5 whole960 under the exact method-stage validation protocol",
+    "tile_additional_admission": "Strictly higher weighted AP50 than that same endpoint's whole960 result and no strict-AP decline; otherwise tile is ineligible",
+    "rank": "Deployment-eligible first, weighted AP50 then AP50-95, stable endpoint plan order and whole before tiled for exact ties",
+    "summary_semantics": "Preserve native whole trainingSummary/eligibility; store deploymentValidation and deploymentEligibility separately",
+    "freeze_before_pilot": ["This complete geometry/method grid", "Inference and validator adapter code hashes", "Pure/native synthetic fixture evidence", "Endpoint/checkpoint/source hashes", "Runtime/whole-preprocessing/scope/metric protocol"],
+    "one_endpoint_and_method_frozen_before_tests": true,
+    "no_reselection_after_publication_veto": true
+  }
+}
